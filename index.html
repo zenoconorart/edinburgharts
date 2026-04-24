@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edinburgh Arts Watch</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <header class="site-header">
+      <nav class="topic-nav" aria-label="Browse by topic">
+        <a class="topic-link" href="#exhibitions" data-topic-link="exhibitions"><span>&#127912;</span>Exhibitions</a>
+        <a class="topic-link" href="#music" data-topic-link="music"><span>&#127925;</span>Music</a>
+        <a class="topic-link" href="#theatre" data-topic-link="theatre"><span>&#127917;</span>Theatre</a>
+        <a class="topic-link" href="#poetry" data-topic-link="poetry"><span>&#9997;&#65039;</span>Poetry</a>
+        <a class="topic-link" href="#workshops" data-topic-link="workshops"><span>&#10024;</span>Workshops</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="topic-hero">
+        <p class="section-kicker">Current page</p>
+        <div class="topic-heading">
+          <span class="topic-emoji" id="topicEmoji" aria-hidden="true">&#127912;</span>
+          <h2 id="topicTitle">Exhibitions</h2>
+        </div>
+        <p class="topic-intro" id="topicIntro">
+          Exhibitions, installations, gallery projects, open studios, and visual culture across the city.
+        </p>
+      </section>
+
+      <section class="toolbar" aria-label="Refine listings">
+        <label class="field">
+          Area
+          <select id="areaFilter">
+            <option value="all">All areas</option>
+          </select>
+        </label>
+        <label class="field field-search">
+          Search
+          <input id="searchFilter" type="search" placeholder="venue, artist, jazz, life drawing..." />
+        </label>
+      </section>
+
+      <section class="statline" aria-label="Listing summary">
+        <p><span id="eventCount">0</span> events</p>
+        <p><span id="venueCount">0</span> venues</p>
+      </section>
+
+      <section id="eventsList" class="events-list" aria-live="polite"></section>
+    </main>
+
+    <template id="eventCardTemplate">
+      <article class="event-card">
+        <div class="event-date">
+          <span class="event-day"></span>
+          <span class="event-month"></span>
+        </div>
+        <div class="event-poster" aria-hidden="true">
+          <span class="event-poster-emoji"></span>
+          <span class="event-poster-label"></span>
+        </div>
+        <div class="event-body">
+          <div class="event-topline">
+            <span class="event-category"></span>
+            <span class="event-price"></span>
+          </div>
+          <h3 class="event-title"></h3>
+          <p class="event-meta"></p>
+          <p class="event-description"></p>
+          <div class="event-tags"></div>
+          <div class="event-actions">
+            <a class="event-calendar-link" target="_blank" rel="noreferrer">Add to Google Calendar</a>
+            <span class="event-link">Book or read more ↗</span>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
